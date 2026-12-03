@@ -11,7 +11,7 @@
 <a href="#main" class="skip">본문으로 이동</a>
 <header class="top">
   <a class="brand" href="./#profile">윤재용 <span>백엔드 개발자</span></a>
-  <nav aria-label="주 메뉴"><a href="./#skills">기술</a><a href="./#experience">이력</a><a href="./notes/">회고</a></nav>
+  <nav aria-label="주 메뉴"><a href="./#skills">기술</a><a href="./#experience">이력</a></nav>
 </header>
 <div class="layout"><aside class="rail"><p>프로젝트 목차</p><nav aria-label="프로젝트 목차"><a href="#design">1. 설계와 협업</a><a href="#ai">2. AI 활용 능력</a><a href="#finance">3. 금융 도메인 학습</a></nav></aside><main id="main">
 <section class="sheet" id="profile">
@@ -24,22 +24,61 @@
 <section id="experience" class="sheet"><h2>경력과 활동</h2><div class="history"><div><h3>학력·교육</h3><ul><li><strong>경북대학교 경영학과 졸업</strong><span>2019.03–2026.02 · 자본시장론, 금융기관경영론 수강</span></li><li><strong>카카오테크캠퍼스 2기 백엔드 과정</strong><span>2024.04–11 · 7인 팀에서 백엔드 팀장 담당</span></li><li><strong>삼성청년SW·AI아카데미 15기</strong><span>대전 캠퍼스 · AI Challenge 및 공통·자율 프로젝트</span></li><li><strong>포스코 기업시민경영 과정</strong><span>2023.09–12</span></li></ul></div><div><h3>자격·어학</h3><ul><li><strong>정보처리기사</strong><span>2026.09.11 취득</span></li><li><strong>SQL 개발자(SQLD)</strong><span>2025.04.04 취득</span></li><li><strong>TOEIC Speaking IH</strong><span>2025.12.28</span></li><li><strong>한국사능력검정시험 2급</strong><span>2025.08.22 취득</span></li><li><strong>데이터분석 준전문가(ADsP)</strong><span>한국데이터산업진흥원</span></li></ul></div><div><h3>강의·커뮤니티</h3><ul><li><strong>GDSC 경북대학교 운영진</strong><span>2024.07–2025.06 · 주간 세미나와 대학 연합 해커톤 운영</span></li><li><strong>개발 동아리 해달 교육운영장</strong><span>2023.02–2025.03 · Python·Java/Spring 강의와 실습 교안 개편</span></li><li><strong>디지털배움터 청년강사</strong><span>2022.12.01–12.30 · 중장년 수강생 대상 Python 기초 강의</span></li></ul></div><div><h3>수상</h3><ul><li><strong>SSAFY 공통 프로젝트 우수팀</strong><span>2026.08 · AI 모의 면접 서비스 AIVO</span></li><li><strong>대구를 빛내는 SW 해커톤 우수상</strong><span>2023.11 · 청소년 심리상담 챗봇 알려죵</span></li><li><strong>글로벌 이노베이터 페스타 장려상 · 대구광역시장상</strong><span>2023.08 · 소형 쓰레기 처리 플랫폼</span></li></ul></div></div></section>
 <article class="sheet project" id="art">
 <div class="chapter-head" id="design"><span>01</span><h2>설계와 협업</h2></div>
-
 <h3>1.618 · 졸업작품 거래 중개</h3>
 <p class="meta">2024.09–11 · 카카오테크캠퍼스 2기 · 7인 팀 · 백엔드 팀장</p>
-<p class="lead">DDD 책에서 읽은 도메인 모델링을 실제 서비스에 적용해 보고 싶었습니다. 첫 질문은 졸업 전시를 마친 학생이 다음 작품을 냈을 때, 구매자가 같은 작가를 다시 찾을 수 있느냐는 것이었습니다.</p>
-<div class="spread"><div class="copy"><h4>전시장에서 들은 말을 모델에 옮기다</h4>
-<p>졸업 전시를 준비한 학생들을 만나고 공방을 찾았습니다. 작가들이 원한 건 작품의 가치를 알아보는 구매자와의 연결이었습니다. 저는 로그인과 팔로우를 맡았습니다. 학생과 사업자는 등록 서류가 달라도, 팔로우하는 사람에게는 둘 다 한 명의 작가였습니다. 작가 프로필에 회원을 한 번만 연결하고 자격 정보만 따로 두는 쪽으로 팀의 ERD를 고쳤습니다.</p>
-<h4 id="art-deploy">발표 전날, 팀원과 나눠 본 요청 경로</h4>
-<p>배포 상태 검사는 통과했는데 실제 요청에서는 필요한 헤더가 빠졌습니다. 인프라 담당 팀원과 로드밸런서부터 애플리케이션까지 같은 요청을 따라가 전달이 끊긴 구간을 고쳤습니다.</p></div>
-<figure class="screen"><a href="./gallery.webp" class="mat" aria-label="1.618 메인 화면의 전시 배너와 신인 작가 목록 크게 보기"><img src="./gallery.webp" alt="1.618 메인 화면의 전시 배너와 신인 작가 목록" loading="lazy"></a><figcaption>1.618 홈. 작품을 둘러보다 작가를 찾아가는 화면입니다.</figcaption></figure></div>
-<details class="tech" open><summary>기술별 구현</summary><dl>
-<div><dt>Java · Spring Boot</dt><dd>작가 등록과 팔로우를 서비스에서 처리했습니다. 학생의 학교 정보와 사업자 등록 정보는 각 유형에 두고 두 등록 절차가 같은 작가 프로필을 만들게 했습니다.</dd></div>
-<div><dt>JPA · Hibernate</dt><dd>ORM에서 객체를 참조하는 시점과 SQL이 나가는 시점은 다릅니다. 작가 등록 시 getReferenceById로 회원 프록시를 얻습니다. 외래 키를 연결할 때는 ID로 충분하지만, 닉네임과 이미지를 복사할 때는 회원 데이터가 필요합니다. 어떤 속성을 읽는지까지 봐야 실제 SELECT 시점을 알 수 있습니다.</dd></div>
-<div><dt>MySQL</dt><dd>작가 검색은 닉네임 전문 검색과 페이지 조회를 사용합니다. 팔로우한 작가 ID는 한 번에 읽어 Set으로 대조합니다. 목록의 작가 수만큼 팔로우 여부를 다시 조회하는 일을 줄였습니다. 쿼리 시간을 비교한다면 검색 결과를 읽는 쿼리와 전체 건수를 세는 쿼리를 따로 측정하겠습니다.</dd></div>
-<div><dt>Docker · Nginx</dt><dd>비어 있는 포트에 새 컨테이너를 올리고 DB 연결을 확인한 다음 Nginx가 요청을 보내는 포트를 바꿨습니다. 배포 스크립트는 인프라 담당 팀원과 함께 검토했습니다.</dd></div>
-</dl></details>
-<div class="links"><a href="./notes/art.html" class="note-link">프로젝트 회고 읽기 →</a> <a href="https://github.com/kakao-tech-campus-2nd-step3/Team9_BE/pull/39">ERD 변경 PR</a> <a href="https://github.com/kakao-tech-campus-2nd-step3/Team9_BE/blob/Master/src/main/java/com/helpmeCookies/user/service/ArtistService.java">작가 등록 코드</a> <a href="https://github.com/kakao-tech-campus-2nd-step3/Team9_BE/blob/Master/src/main/java/com/helpmeCookies/user/repository/ArtistInfoRepository.java">검색 쿼리</a></div>
+<p class="lead">미술 전공 학생과 신진 작가가 작품을 소개하고 구매자에게 거래 문의를 받는 서비스입니다. 백엔드 팀장으로 DB를 공동 설계하고, 카카오 로그인·회원가입·작가 등록·팔로우 API를 개발했습니다.</p>
+<div class="spread">
+  <div class="copy">
+    <h4 id="art-deploy">AWS EC2 두 대에서 무중단 배포</h4>
+    <p>배포 중에도 작품 조회와 거래 문의를 받을 수 있도록 팀은 블루·그린 방식을 썼습니다. Nginx가 EC2 두 대의 Spring Boot 서버로 요청을 나누고, 두 서버는 하나의 MySQL을 사용합니다.</p>
+    <p>GitHub Actions가 이미지를 빌드하면 각 EC2의 빈 포트(8080 또는 8081)에 새 컨테이너를 띄웁니다. 두 서버 모두 사용자 테이블을 조회하고 헬스 체크를 통과하면 Nginx의 연결 대상을 바꾼 뒤 구버전을 종료합니다. 한 대라도 실패하면 새 컨테이너만 내리고 기존 서버가 계속 요청을 받습니다.</p>
+    <p class="fine"><a href="#art-incidents">헤더 유실과 커넥션 풀 대응 보기</a></p>
+  </div>
+  <figure class="screen">
+    <a href="./deployment.webp" aria-label="1.618 팀 배포 구성도 크게 보기"><img src="./deployment.webp" width="1650" height="1249" alt="GitHub Actions에서 EC2 두 대에 배포하는 구성. 각 서버에 구버전과 신버전이 있고 첫 번째 서버에 Nginx와 MySQL이 있습니다." loading="lazy"></a>
+    <figcaption>팀 배포 구성도. 파란색과 초록색 화살표는 각 EC2에서 번갈아 배포할 두 컨테이너를 가리킵니다.</figcaption>
+  </figure>
+</div>
+<details class="tech" open>
+  <summary>백엔드 설계와 구현</summary>
+  <dl>
+    <div><dt>DDD · 작가 모델</dt><dd>학생과 사업자는 등록 자격이 다르지만, 구매자가 팔로우하는 대상은 같은 작가입니다. 두 유형에 흩어진 회원 참조를 공통 작가 프로필로 옮겼습니다. 팔로우할 때는 어느 유형으로 등록했든 같은 작가 ID를 사용합니다.</dd></div>
+    <div><dt>JPA · Hibernate</dt><dd>사업자 작가를 등록할 때는 회원 ID로 프록시를 얻어 연관관계를 맺습니다. 이어서 닉네임과 프로필 사진을 복사하므로 회원이 아직 로딩되지 않았다면 첫 속성을 읽을 때 SELECT가 실행됩니다.</dd></div>
+    <div><dt>MySQL · 작가 검색</dt><dd>닉네임은 전문 검색 인덱스로 조회합니다. 목록에 팔로우 여부를 표시할 때는 로그인한 회원이 팔로우하는 작가 ID를 한 번에 읽어 Set에서 찾습니다. 목록의 작가마다 DB에 다시 묻는 일을 줄였습니다.</dd></div>
+  </dl>
+</details>
+<div class="links">
+  <a href="https://github.com/kakao-tech-campus-2nd-step3/Team9_BE/pull/39">작가 모델 변경 PR</a>
+  <a href="https://github.com/kakao-tech-campus-2nd-step3/Team9_BE/blob/Master/src/main/java/com/helpmeCookies/user/service/ArtistService.java">작가 등록·조회 코드</a>
+  <a href="https://github.com/donghyuun/katecam-infra/blob/main/ec2-dual-zero-downtime-lb/deploy.sh">배포·롤백 스크립트</a>
+  <a href="./gallery.webp">서비스 화면</a>
+</div>
+<section class="art-incidents" aria-labelledby="art-incidents">
+  <p class="kicker">1.618 · 백엔드 운영</p>
+  <h4 id="art-incidents">배포 중 해결한 두 가지 문제</h4>
+  <div class="incident">
+    <h5>로드밸런서를 거치며 빠진 HTTP 헤더</h5>
+    <p>발표 전날, 서버 상태는 정상이었는데 실제 요청에 필요한 헤더가 애플리케이션까지 도착하지 않았습니다. 인프라 담당 팀원과 같은 요청을 백엔드에 직접 보냈을 때와 Nginx를 거쳤을 때로 나눠 봤습니다. Nginx를 경유할 때만 헤더가 빠져 프록시의 전달 설정을 수정했습니다.</p>
+    <p>수정 후 같은 요청을 다시 보내 애플리케이션에서 헤더를 받는 것까지 확인했고, 예정대로 서비스를 시연했습니다.</p>
+  </div>
+  <div class="incident">
+    <h5>배포할 때만 부족해지는 DB 커넥션</h5>
+    <p>평소 MySQL에 연결하는 앱은 두 개지만, 배포 중에는 구버전 두 개와 신버전 두 개가 각자 커넥션 풀을 엽니다. 기존 서버가 연결을 모두 쓰고 있으면 새 컨테이너는 떠 있어도 사용자 테이블을 조회하지 못합니다.</p>
+    <p>당시 구조를 로컬에서 재현해 풀 크기를 비교했습니다. MySQL 연결 한도를 18개로 고정하고 기존 앱 두 개가 풀을 모두 사용하게 했습니다. 앱당 상한이 9개일 때는 신버전 두 개가 모두 연결을 얻지 못했습니다. 네 개의 풀이 동시에 열리는 시점에 맞춰 상한을 4개로 낮추자 두 앱 모두 조회에 성공했습니다.</p>
+    <table class="pool-results">
+      <caption>로컬 재현 결과 · MySQL 8.0.46, HikariCP 5.1.0</caption>
+      <thead><tr><th scope="col">확인 항목</th><th scope="col">조정 전</th><th scope="col">조정 후</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">앱별 최대 연결 수</th><td>9개</td><td>4개</td></tr>
+        <tr><th scope="row">사용자 조회에 성공한 신버전 앱</th><td>0 / 2</td><td>2 / 2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="links">
+    <a href="https://github.com/donghyuun/katecam-infra/blob/main/ec2-dual-zero-downtime-lb/nginx/conf.d/default.conf">Nginx 프록시 설정</a>
+    <a href="https://github.com/kakao-tech-campus-2nd-step3/Team9_BE/blob/Master/src/main/java/com/helpmeCookies/global/infra/CustomDatabaseHealthIndicator.java">DB 상태 검사 코드</a>
+  </div>
+</section>
 </article>
 <article class="sheet project" id="vqa">
 <div class="chapter-head" id="ai"><span>02</span><h2>AI 활용 능력</h2></div>
@@ -57,7 +96,7 @@
 <div><dt>Permutation TTA</dt><dd>추론 때 보기 배열을 바꿨습니다. 배열 순서와 원래 보기의 대응을 보관해 서로 다른 위치에서 선택한 답도 같은 보기로 집계했습니다.</dd></div>
 <div><dt>검증 데이터</dt><dd>기존 입력과 변경한 입력을 같은 검증 세트에서 비교했습니다. 7.97%p는 객체 탐지와 보기 순서 변경을 함께 적용한 결과입니다.</dd></div>
 </dl></details>
-<div class="links"><a href="./notes/vqa.html" class="note-link">프로젝트 회고 읽기 →</a> <a href="#aivo">후속 프로젝트 AIVO ↓</a></div>
+<div class="links"><a href="#aivo">후속 프로젝트 AIVO ↓</a></div>
 </article>
 <article class="sheet project" id="aivo">
 <p class="kicker">02 &nbsp; AI 활용 능력</p>
@@ -76,7 +115,7 @@
 <div><dt>Spring Boot · Docker</dt><dd>인프라를 담당하면서 컨테이너로 띄운 백엔드의 애플리케이션 로그를 수집 대상으로 연결했습니다.</dd></div>
 <div><dt>Loki · Grafana</dt><dd>Loki에 쌓인 로그를 Grafana에서 시간대별로 살펴봤습니다. 팀원이 각자 서버에 접속해 로그를 내려받는 수고를 덜었습니다.</dd></div>
 </dl></details>
-<div class="links"><a href="./notes/aivo.html" class="note-link">프로젝트 회고 읽기 →</a> <a href="https://github.com/scnelMG/aivo-portfolio#readme">팀 역할과 구현</a> <a href="https://github.com/scnelMG/aivo-portfolio/blob/main/docs/user-testing.md">사용자 의견 17건</a></div>
+<div class="links"><a href="https://github.com/scnelMG/aivo-portfolio#readme">팀 역할과 구현</a> <a href="https://github.com/scnelMG/aivo-portfolio/blob/main/docs/user-testing.md">사용자 의견 17건</a></div>
 </article>
 <article class="sheet project" id="sequence">
 <div class="chapter-head" id="finance"><span>03</span><h2>금융 도메인 학습</h2></div>
@@ -96,7 +135,7 @@
 <div><dt>Jackson</dt><dd>실행 전에 백테스트 기간과 이동평균 설정을 JSON에 씁니다. 실행이 끝나면 엔진이 남긴 결과 파일에서 수익률을 읽습니다.</dd></div>
 <div><dt>결제·실행권 설계</dt><dd>결제 승인과 전략 실행의 상태를 따로 둡니다. 승인 건을 기준으로 실행권 중복 발급을 막고, 사용자가 입력을 바꿔 새 실행을 요청하는 경우와 같은 실행의 재시도를 구분합니다.</dd></div>
 </dl></details>
-<div class="links"><a href="./notes/sequence.html" class="note-link">프로젝트 회고 읽기 →</a> <a href="https://github.com/yooonwodyd/LEAN-Backtest/blob/main/quant-platform/quant-lean-executor/src/main/java/com/quant/nocode/executor/ProcessService.java">백테스트 실행 코드</a> <a href="./sequence.png">실행 화면 확대</a></div>
+<div class="links"><a href="https://github.com/yooonwodyd/LEAN-Backtest/blob/main/quant-platform/quant-lean-executor/src/main/java/com/quant/nocode/executor/ProcessService.java">백테스트 실행 코드</a> <a href="./sequence.png">실행 화면 확대</a></div>
 </article>
 <article class="sheet project" id="kis">
 <p class="kicker">03 &nbsp; 금융 도메인 학습</p>
@@ -127,7 +166,7 @@
 <div><dt>JPA</dt><dd>주문과 체결 기록을 저장하고 이미 반영한 누적값을 다음 조회의 기준으로 사용합니다. 같은 체결을 두 번 더하지 않도록 주문번호와 누적 수량·금액을 함께 확인합니다.</dd></div>
 <div><dt>JUnit</dt><dd>부분 체결 때 새 체결액과 평균 단가를 따로 검사합니다. 전량 체결 후 같은 응답을 다시 처리해도 체결 기록이 늘지 않는 경우를 테스트합니다.</dd></div>
 </dl></details>
-<div class="links"><a href="./notes/kis.html" class="note-link">프로젝트 회고 읽기 →</a> <a href="https://github.com/yooonwodyd/kis_quant_p/blob/main/v2/src/main/java/com/kisquant/execution/application/ExecutionSyncApplicationService.java">체결 동기화 코드</a> <a href="https://github.com/yooonwodyd/kis_quant_p/blob/main/v2/src/test/java/com/kisquant/execution/application/ExecutionSyncApplicationServiceTest.java">회귀 테스트</a></div>
+<div class="links"><a href="https://github.com/yooonwodyd/kis_quant_p/blob/main/v2/src/main/java/com/kisquant/execution/application/ExecutionSyncApplicationService.java">체결 동기화 코드</a> <a href="https://github.com/yooonwodyd/kis_quant_p/blob/main/v2/src/test/java/com/kisquant/execution/application/ExecutionSyncApplicationServiceTest.java">회귀 테스트</a></div>
 </article>
 </main></div><footer class="bottom"><details><summary>자료와 편집 참고</summary><p>1.618 홈·배포 구성도와 AIVO 리포트는 팀이 공개한 원본을 사용했습니다. 시퀀스 화면은 SSAFY B101 최종 발표에 사용한 실제 실행 화면에서 가격·지표 영역을 발췌했습니다. KIS 체결 그림은 개인 프로젝트 테스트의 수량과 금액을 재구성했습니다.</p><p><a href="https://kimdoyeon.site/">김도연의 TR1L</a>에서 업무 규칙을 먼저 설명하는 방식, <a href="https://tlswltjq.github.io/DOCS/portfolio.pdf#page=5">신지섭 포트폴리오 5쪽</a>에서 설계 변경을 사용자 행동으로 보여주는 방식을 참고했습니다.</p><p>첫 장의 소개는 기술을 고를 때의 질문을 밝힌 <a href="https://ryubyeongsun.github.io/bs_00.github.io/">류병선의 포트폴리오</a>와 본인의 앱 개발 경험을 API 설계 관점으로 연결한 <a href="https://tlqhrm.github.io/">김지훈의 자기소개</a>를 참고했습니다.</p><p>서체는 Pretendard, 기술 아이콘은 Devicon과 Simple Icons를 사용했습니다.</p></details><a href="#profile">맨 위로 ↑</a></footer>
 </body>
