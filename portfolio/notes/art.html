@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>구매자는 작가의 회원 유형을 묻지 않았다 | 윤재용</title>
+<link rel="stylesheet" href="../portfolio.css">
+
+</head>
+<body>
+<a href="#main" class="skip">본문으로 이동</a>
+<header class="top">
+  <a class="brand" href="../#profile">윤재용 <span>백엔드 개발자</span></a>
+  <nav aria-label="주 메뉴"><a href="../#profile">포트폴리오</a><a href="../#skills">기술</a><a href="../#experience">이력</a><a href="./">회고</a></nav>
+</header>
+<main id="main" class="note-main">
+<header><p class="kicker">설계와 협업 / 1.618 회고</p><h1>구매자는 작가의 회원 유형을 묻지 않았다</h1></header>
+<article class="note-copy"><h2>책에서 읽은 경계를 어디에 그을까</h2>
+<p>처음 ERD를 그릴 때는 신청서 양식이 먼저 눈에 들어왔습니다. 학생은 학교와 전공을 입력하고 사업자는 사업자 정보를 냅니다. 양식대로 모델을 나누고 나니 두 곳에 회원 ID가 생겼습니다. 그런데 구매자가 작가를 팔로우하는 순간에는 어느 신청서를 냈는지 물을 이유가 없었습니다.</p>
+<p>팀이 ERD를 고친 기준은 그 차이였습니다. 작가를 가리키는 정보는 공통 프로필로 모으고 등록 자격은 각 유형에 남겼습니다. DDD 책에서 읽은 내용을 팀원에게 설명할 때도 구매자가 화면에서 하는 행동을 같이 보니 어느 부분을 나누자는 이야기인지 분명해졌습니다.</p>
+<h2>다시 설계한다면 활동명부터</h2>
+<p>당시 구현은 작가를 등록할 때 회원 닉네임을 복사합니다. 전시장에서 작가를 알게 된 구매자는 그 이름으로 다음 작품을 찾을 텐데, 두 이름이 언제까지 같아야 하는지는 따로 정하지 않았습니다. 지금 다시 설계한다면 등록 때 작가가 활동명을 정하고, 이후 회원 닉네임 변경은 작품에 걸린 이름에 영향을 주지 않게 하겠습니다.</p>
+<p>AI로 엔티티 코드 초안을 금방 만들 수 있는 지금도 이 질문에 시간을 쓰고 싶습니다. 어떤 변경이 다른 화면까지 이어져야 하는지는 작가와 구매자가 이름을 어떻게 쓰는지 알아야 정할 수 있기 때문입니다.</p>
+<h2>발표 전날에야 알게 된 상태 검사의 범위</h2>
+<p>새 컨테이너는 DB에 연결됐고 상태 검사도 통과했습니다. 막히는 건 실제 요청이었습니다. 인프라 담당 팀원과 같은 요청을 기준으로 서버 앞단과 애플리케이션을 맞춰 보니 로드밸런서를 거치며 헤더가 빠졌습니다. 다음에 전환 기준을 정할 때는 실제 인증 요청 한 건을 끝까지 보내는 절차까지 넣고 싶습니다.</p><figure class="screen"><a href="../deployment.webp" aria-label="1.618 EC2 블루·그린 배포 구성도 크게 보기"><img src="../deployment.webp" alt="1.618 EC2 블루·그린 배포 구성도" loading="lazy"></a><figcaption>팀이 작성한 배포 구성도. Nginx가 요청을 보낼 포트를 전환합니다.</figcaption></figure></article>
+<div class="links"><a href="https://github.com/kakao-tech-campus-2nd-step3/Team9_BE/pull/39">ERD 변경 PR</a> <a href="https://github.com/kakao-tech-campus-2nd-step3/Team9_BE/blob/Master/src/main/java/com/helpmeCookies/user/service/ArtistService.java">작가 등록 코드</a> <a href="https://github.com/donghyuun/katecam-infra/blob/main/ec2-dual-zero-downtime-lb/deploy.sh">팀 배포 스크립트</a></div>
+<footer class="links"><a href="../#art" class="note-link">1.618 포트폴리오로 돌아가기</a><a href="./">회고 목록</a></footer>
+</main>
+</body>
+</html>

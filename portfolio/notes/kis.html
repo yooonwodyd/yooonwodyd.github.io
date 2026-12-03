@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>두 번째 체결에서 더해야 할 금액 | 윤재용</title>
+<link rel="stylesheet" href="../portfolio.css">
+
+</head>
+<body>
+<a href="#main" class="skip">본문으로 이동</a>
+<header class="top">
+  <a class="brand" href="../#profile">윤재용 <span>백엔드 개발자</span></a>
+  <nav aria-label="주 메뉴"><a href="../#profile">포트폴리오</a><a href="../#skills">기술</a><a href="../#experience">이력</a><a href="./">회고</a></nav>
+</header>
+<main id="main" class="note-main">
+<header><p class="kicker">금융 도메인 학습 / KIS 회고</p><h1>두 번째 체결에서 더해야 할 금액</h1></header>
+<article class="note-copy"><h2>누적 금액을 한 건의 체결로 읽었을 때</h2>
+<p>한 주가 1,000원에 먼저 체결되고 다음 조회에서 두 주의 누적 금액이 2,050원이 됐다고 가정했습니다. 새로 더해야 하는 돈은 1,050원입니다. 평균 단가 1,025원을 두 번째 체결의 가격으로 쓰면 두 주의 합계가 증권사 기록과 어긋납니다. 작은 예시를 손으로 계산하면서 체결 한 건과 보유량의 평균 단가를 서로 다른 값으로 테스트하게 됐습니다.</p>
+<h2>다시 조회해도 같은 보유량</h2>
+<p>한 번 처리한 응답은 얼마든지 다시 올 수 있습니다. 같은 주문번호의 누적 수량과 금액을 기록하고, 다음 조회에서 늘어난 값만 반영했습니다. 테스트에서는 마지막 체결을 다시 보냈을 때 추가된 체결이 0건인지까지 확인합니다.</p>
+<h2>주문 요청이 실패한 것처럼 보일 때</h2>
+<p>응답을 못 받은 경우가 특히 애매했습니다. 서버에서 재시도하는 사이 증권사에서는 원래 주문이 체결될 수 있습니다. 그래서 접수 여부가 불분명하면 미확인 상태를 남기고 자동 재주문을 막았습니다. 백테스트를 만들 때는 매매 조건을 정하는 데 집중했다면, 여기서는 지금 가진 정보로 주문 상태를 어디까지 확정할 수 있는지부터 따져 봤습니다.</p></article>
+<div class="links"><a href="https://github.com/yooonwodyd/kis_quant_p/blob/main/v2/src/main/java/com/kisquant/execution/application/ExecutionSyncApplicationService.java">동기화 구현</a> <a href="https://github.com/yooonwodyd/kis_quant_p/blob/main/v2/src/test/java/com/kisquant/execution/application/ExecutionSyncApplicationServiceTest.java">회귀 테스트</a></div>
+<footer class="links"><a href="../#kis" class="note-link">KIS 포트폴리오로 돌아가기</a><a href="./">회고 목록</a></footer>
+</main>
+</body>
+</html>
