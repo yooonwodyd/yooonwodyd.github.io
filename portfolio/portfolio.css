@@ -283,3 +283,21 @@ summary { cursor: pointer; font-weight: 500; color: var(--blue); padding-block: 
   .project .lead { font-size: 11pt; }
   .project .tech dl div { line-height: 1.32; }
 }
+
+.art-incidents { border-top: 1px solid var(--line); margin-top: 36px; padding-top: 28px; }
+.art-incidents h4 { font-size: clamp(1.5rem, 2.3vw, 2rem); margin: 4px 0 18px; }
+.incident { max-width: 70ch; }
+.incident + .incident { margin-top: 22px; }
+.incident h5 { font-size: 1.14rem; line-height: 1.4; margin: 0 0 5px; letter-spacing: -.025em; }
+.incident p + p { margin-top: 7px; }
+.pool-results { width: 100%; margin-top: 13px; border-collapse: collapse; text-align: left; font-size: .94rem; font-variant-numeric: tabular-nums; }
+.pool-results caption { text-align: left; color: var(--muted); font-size: .85rem; padding-bottom: 5px; }
+.pool-results th, .pool-results td { padding: 5px 8px; border-bottom: 1px solid var(--line); }
+.pool-results thead { background: var(--wash); }
+.pool-results tbody th { font-weight: 500; }
+.pool-results td:last-child { color: var(--blue); font-weight: 700; }
+@media print {
+  .art-incidents { break-before: page; border: 0; margin: 0; padding: 0; }
+  .art-incidents h4 { font-size: 23pt; margin: 4px 0 16px; }
+  .incident { max-width: 80ch; }
+}
