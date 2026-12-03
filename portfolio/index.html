@@ -25,102 +25,65 @@
 <article class="sheet project art-project" id="art">
   <div class="chapter-head" id="design"><span>01</span><h2>설계와 협업</h2></div>
   <h3>1.618 · 졸업작품 거래 중개</h3>
-  <p class="meta">2024.09–11 · 카카오테크캠퍼스 2기 · 7인 팀</p>
+  <p class="meta">카카오테크캠퍼스 2기 · 2024.09–11 · 7인 팀 · 백엔드 팀장</p>
 
-  <div class="art-intro">
-    <div>
-      <h4>프로젝트 개요</h4>
-      <p>미술 전공 학생과 신진 작가가 졸업 전시 이후에도 작품을 소개할 수 있는 서비스입니다. 구매자는 작품을 둘러보고 작가를 팔로우하거나 거래를 문의할 수 있습니다.</p>
-      <h4>나의 역할</h4>
-      <p>백엔드 팀장으로 팀원들과 DB를 설계하고, 카카오 로그인·회원가입, 작가 등록, 팔로우 API를 맡았습니다. 배포 중 발생한 인증 오류는 인프라 담당 팀원과 함께 해결했습니다.</p>
+  <div class="art-work">
+    <div class="art-summary">
+      <div>
+        <h4>프로젝트 개요</h4>
+        <p>졸업 전시가 끝난 뒤에도 작가가 작품을 소개하고 구매 문의를 받는 서비스입니다. 구매자는 이름으로 작가를 찾아 작품을 둘러보고 팔로우할 수 있습니다.</p>
+        <h4>나의 역할</h4>
+        <p>백엔드 팀장을 맡아 팀원들과 DB를 설계했습니다. 카카오 로그인과 회원가입, 작가 등록, 팔로우 API를 구현했고 전시 전날에는 인프라 담당 팀원과 배포 서버의 인증 오류를 해결했습니다.</p>
+      </div>
+      <a class="art-screen" href="./gallery.webp"><img src="./gallery.webp" width="684" height="1476" alt="1.618 홈 화면. 졸업 전시 배너 아래 신인 작가를 소개한다." loading="lazy"><span>서비스 화면 보기 ↗</span></a>
+    </div>
+
+    <section class="art-contributions">
       <h4>핵심 기여</h4>
-      <ul>
-        <li><strong>작가 모델 설계.</strong> DDD 스터디에서 다룬 모델링을 작가 등록과 팔로우에 적용했습니다. 학생·사업자별로 등록 자격을 검증하되, 구매자가 팔로우할 대상은 공통 작가 프로필 하나로 통일했습니다.</li>
-        <li><strong>팔로우 조회 개선.</strong> 작가 목록에 팔로우 여부를 표시할 때, 로그인한 회원의 팔로우 ID를 한 번에 가져와 목록과 대조했습니다. 목록에 작가가 몇 명이든 팔로우 여부를 확인하는 쿼리는 한 번입니다.</li>
-      </ul>
+      <h5>작가 등록과 팔로우의 기준을 나눈 도메인 설계</h5>
+      <p>해달 DDD 스터디에서 공부한 도메인 모델링을 작가 등록에 적용했습니다. 학생은 학교와 전공을, 사업자는 사업자등록번호를 제출합니다. 자격 정보는 따로 저장하고, 팔로우는 두 유형이 공통으로 쓰는 작가 프로필에 연결했습니다.</p>
+      <h5>JPA와 직접 작성한 SQL을 함께 쓴 작가 검색</h5>
+      <p>회원의 작가 등록 여부는 JPA 메서드 <code>existsByUserId</code>로 확인합니다. 닉네임 검색에는 MySQL 전문 검색 인덱스를 쓰기 위해 팀에서 <code>@Query(nativeQuery = true)</code>로 SQL을 작성했습니다. 목록에 필요한 다섯 열만 조회합니다.</p>
+      <div class="search-result">
+        <strong>작가 검색 <span>19.57ms → 1.69ms</span></strong>
+        <p>같은 검색어 ‘달빛공방’에 대해 <code>LIKE</code> 부분 일치와 <code>MATCH</code> 전문 검색을 비교했습니다. 두 쿼리 모두 일치한 작가 100명 중 첫 20명과 전체 건수를 가져왔습니다.</p>
+        <small>로컬 MySQL 8.0.46 · 가상 작가 5만 명 · 방식별 21회 중앙값</small>
+      </div>
+      <div class="links"><a href="https://github.com/kakao-tech-campus-2nd-step3/Team9_BE/pull/39">작가 모델 변경 PR</a><a href="https://github.com/kakao-tech-campus-2nd-step3/Team9_BE/blob/Master/src/main/java/com/helpmeCookies/user/repository/ArtistInfoRepository.java">작가 검색 SQL</a></div>
+    </section>
+
+  </div>
+  <div class="art-more">
+    <section class="art-stack">
+      <h4 id="art-tools">사용 기술과 선택 이유</h4>
+      <dl class="tool-list">
+        <div><dt>JPA · Hibernate</dt><dd>사업자 작가 등록에는 회원 정보가 필요합니다. 회원 ID로 프록시를 얻고, 사진과 닉네임을 처음 읽을 때 회원 정보가 조회됩니다.</dd></div>
+        <div><dt>MySQL</dt><dd>닉네임 검색에는 <code>MATCH … AGAINST</code>를 썼습니다. 검색 결과의 전체 개수는 같은 조건의 <code>countQuery</code>로 구해 페이지를 나눴습니다.</dd></div>
+        <div><dt>Spring Security · JWT</dt><dd>카카오 로그인 후 발급한 토큰으로 요청을 보낸 회원을 식별합니다. 팔로우 API도 이 회원 ID를 사용합니다.</dd></div>
+        <div><dt>JUnit 5 · MockMvc</dt><dd>작가 등록 과정을 HTTP 요청으로 테스트했습니다. 학생으로 등록하면 학교와 전공이 응답에 담기고 팔로워 수는 0으로 시작하는지 확인했습니다.</dd></div>
+      </dl>
+    </section>
+    <div class="art-incidents" id="art-incidents">
+      <h4>겪은 문제</h4>
+      <p>전시 전날, Spring에 직접 보낸 인증 요청은 성공했는데 배포 주소로 보내면 인증 헤더가 사라졌습니다. 배포 때 구버전과 신버전을 함께 띄우면 새 서버가 MySQL 연결을 얻지 못하는 문제도 있었습니다.</p>
+      <h4>개선 과정</h4>
+      <p><strong>인증 헤더.</strong> 인프라 담당 팀원과 같은 요청을 두 경로로 보내 비교했습니다. Nginx를 거칠 때 헤더가 빠지는 것을 확인해 프록시 설정을 고쳤습니다.</p>
+      <p><strong>DB 커넥션 풀.</strong> EC2 두 대에 구버전과 신버전이 겹치면 앱 네 개가 하나의 DB를 씁니다. 로컬에서 같은 구성을 띄우고, MySQL 연결 한도 안에 네 개의 풀이 들어오도록 앱별 HikariCP 상한을 낮췄습니다.</p>
+      <h4>성과 및 결과</h4>
+      <p>배포 주소에서도 로그인에 성공해 예정대로 전시에서 시연했습니다. DB 연결 테스트에서는 풀을 조정한 뒤 새 서버 두 대 모두 사용자 조회를 통과했습니다.</p>
+      <div class="links" id="art-deploy"><a href="./deployment.webp">배포 구성도</a><a href="https://github.com/donghyuun/katecam-infra/blob/main/ec2-dual-zero-downtime-lb/deploy.sh">배포 스크립트</a><a href="https://github.com/donghyuun/katecam-infra/blob/main/ec2-dual-zero-downtime-lb/nginx/conf.d/default.conf">Nginx 설정</a></div>
     </div>
-    <a class="art-screen" href="./gallery.webp" aria-label="1.618 서비스 화면 크게 보기"><img src="./gallery.webp" width="684" height="1476" alt="1.618 홈의 전시 배너와 신인 작가 소개" loading="lazy"><span>서비스 화면 보기</span></a>
   </div>
-
-  <h4 id="art-tools">사용 기술</h4>
-  <table class="art-tools" aria-labelledby="art-tools">
-    <thead><tr><th scope="col">기술</th><th scope="col">선택 이유</th><th scope="col">구현 내용</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Spring Security · JWT</th>
-        <td><span aria-hidden="true">선택 이유</span>카카오 로그인 후 여러 API에서 같은 방식으로 회원을 식별하기 위해 사용했습니다.</td>
-        <td><span aria-hidden="true">구현 내용</span>인증 필터에서 토큰을 검증하고, 팔로우 요청은 토큰에서 확인한 회원 ID로 처리했습니다.</td></tr>
-      <tr><th scope="row">JPA · Hibernate</th>
-        <td><span aria-hidden="true">선택 이유</span>회원과 작가의 관계를 객체로 표현하고, 등록할 때 필요한 회원 정보를 읽기 위해 사용했습니다.</td>
-        <td><span aria-hidden="true">구현 내용</span>사업자 작가를 등록할 때 회원 ID로 프록시를 얻습니다. 회원 정보가 아직 로딩되지 않았다면 닉네임이나 사진을 처음 읽을 때 SELECT가 실행됩니다.</td></tr>
-      <tr><th scope="row">MySQL</th>
-        <td><span aria-hidden="true">선택 이유</span>작가를 닉네임으로 검색하고 결과를 페이지 단위로 보여 줘야 했습니다.</td>
-        <td><span aria-hidden="true">구현 내용</span>닉네임 전문 검색 쿼리로 목록에 필요한 다섯 열을 조회하고, 전체 결과 수는 별도 쿼리로 계산했습니다.</td></tr>
-      <tr><th scope="row">JUnit 5 · MockMvc</th>
-        <td><span aria-hidden="true">선택 이유</span>로그인한 회원이 작가로 등록하는 과정을 HTTP 요청부터 응답까지 확인하려고 썼습니다.</td>
-        <td><span aria-hidden="true">구현 내용</span>인증 토큰을 담아 학생 작가 등록 API를 호출하고, 응답에 학교·전공과 초기 팔로워 수가 맞게 담겼는지 검사했습니다.</td></tr>
-    </tbody>
-  </table>
-  <div class="links">
-    <a href="https://github.com/kakao-tech-campus-2nd-step3/Team9_BE/pull/39">작가 모델 변경 PR</a>
-    <a href="https://github.com/kakao-tech-campus-2nd-step3/Team9_BE/blob/Master/src/main/java/com/helpmeCookies/user/service/ArtistService.java">작가 등록·조회 코드</a>
-    <a href="https://github.com/kakao-tech-campus-2nd-step3/Team9_BE/blob/Master/src/test/java/com/helpmeCookies/e2e/ArtistE2Etest.java">작가 등록 테스트</a>
-  </div>
-
-  <div class="art-incidents" id="art-incidents">
-    <h4>겪은 문제</h4>
-    <dl class="art-cases">
-      <dt>인증 헤더 유실</dt><dd>전시 전날, Spring에 직접 보낸 요청은 인증에 성공했지만 Nginx를 거친 요청에서는 <code>Authorization</code> 헤더가 빠졌습니다.</dd>
-      <dt>DB 연결 부족</dt><dd>블루·그린 배포 중 새 서버가 DB 연결을 얻지 못했습니다. EC2 두 대에서 구버전을 유지한 채 신버전을 띄우면 최대 네 개의 앱이 같은 MySQL에 연결됩니다. 이 상태에서는 새 서버의 DB 상태 검사가 끝나지 않아 Nginx가 구버전으로 계속 요청을 보냅니다.</dd>
-    </dl>
-    <h4>개선 과정</h4>
-    <dl class="art-cases">
-      <dt>인증 헤더 전달</dt><dd>인프라 담당 팀원과 같은 인증 요청을 백엔드에 직접 보낸 경우와 Nginx를 경유한 경우로 나눠 비교했습니다. 헤더가 빠지는 구간을 찾은 뒤 프록시 설정을 수정하고, 배포 주소로 같은 요청을 다시 보냈습니다.</dd>
-      <dt>커넥션 풀 조정</dt><dd>구버전 앱 두 개가 연결을 점유한 상태에서 신버전 앱 두 개를 띄우는 상황을 로컬에서 재현했습니다. MySQL 전체 연결 한도를 18개로 고정하고 앱별 HikariCP 풀 상한만 9개에서 4개로 낮춰, 신버전이 사용자 테이블을 조회할 수 있는지 비교했습니다.</dd>
-    </dl>
-    <div class="links" id="art-deploy">
-      <a href="./deployment.webp">배포 구성도</a>
-      <a href="https://github.com/donghyuun/katecam-infra/blob/main/ec2-dual-zero-downtime-lb/deploy.sh">블루·그린 배포 스크립트</a>
-      <a href="https://github.com/donghyuun/katecam-infra/blob/main/ec2-dual-zero-downtime-lb/nginx/conf.d/default.conf">Nginx 설정</a>
-    </div>
-    <h4>성과 및 결과</h4>
-    <p>설정 수정 후 배포 서버에서도 인증 헤더가 전달되는 것을 확인하고 예정대로 전시에서 서비스를 시연했습니다.</p>
-    <table class="pool-results">
-      <caption>DB 연결 테스트 · 로컬 재현 결과 (MySQL 8.0.46 · HikariCP 5.1.0)</caption>
-      <thead><tr><th scope="col">확인 항목</th><th scope="col">조정 전</th><th scope="col">조정 후</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">앱별 최대 연결 수</th><td>9개</td><td>4개</td></tr>
-        <tr><th scope="row">사용자 조회에 성공한 신버전 앱</th><td>2개 중 0개</td><td>2개 중 2개</td></tr>
-      </tbody>
-    </table>
-  </div>
-</article>
-<article class="sheet project" id="vqa">
-<div class="chapter-head" id="ai"><span>02</span><h2>AI 활용 능력</h2></div>
-
-<h3>VQA · 사진 속 단서로 답 고르기</h3>
-<p class="meta">SSAFY AI Challenge · 3인 팀 · 멀티모달 객관식 질의응답</p>
-<p class="lead">재활용품 사진을 보고 질문에 맞는 보기를 고르는 과제였습니다. 같은 사진과 질문을 두고, 모델에 건네는 단서와 보기를 읽는 순서를 바꿔 봤습니다.</p>
-<div class="spread"><div class="copy"><h4>사진에서 무엇을 봐야 하는가</h4>
-<p>사진과 질문에 객체 탐지 결과를 덧붙였습니다. 사진 전체를 한 번에 해석하던 모델에 어떤 물체가 보이는지 글로도 알려 주는 실험이었습니다.</p>
-<h4>보기 순서를 바꿔도 같은 답인가</h4>
-<p>보기 순서를 섞어 같은 문제를 여러 번 풀게 했습니다. 매번 답 번호를 원래 보기 위치로 되돌린 뒤 결과를 모았습니다. 두 변경을 함께 적용했을 때 검증 508문항의 정확도는 80.22%에서 88.19%로 올랐습니다.</p></div>
-<div><dl class="results"><div><dt>기존 정확도</dt><dd>80.22%</dd></div><div><dt>두 변경 적용 후</dt><dd>88.19%</dd></div></dl><p class="fine coverage">동일한 검증 508문항 기준 · 7.97%p 상승</p></div></div>
-<details class="tech" open><summary>기술별 구현</summary><dl>
-<div><dt>객체 탐지</dt><dd>이미지에서 찾은 물체 정보를 질문과 함께 입력해 답을 고를 때 참고할 단서를 추가했습니다.</dd></div>
-<div><dt>Permutation TTA</dt><dd>추론 때 보기 배열을 바꿨습니다. 배열 순서와 원래 보기의 대응을 보관해 서로 다른 위치에서 선택한 답도 같은 보기로 집계했습니다.</dd></div>
-<div><dt>검증 데이터</dt><dd>기존 입력과 변경한 입력을 같은 검증 세트에서 비교했습니다. 7.97%p는 객체 탐지와 보기 순서 변경을 함께 적용한 결과입니다.</dd></div>
-</dl></details>
-<div class="links"><a href="#aivo">후속 프로젝트 AIVO ↓</a></div>
 </article>
 <article class="sheet project" id="aivo">
-<p class="kicker">02 &nbsp; AI 활용 능력</p>
+<div id="vqa"><div class="chapter-head" id="ai"><span>02</span><h2>AI 활용 능력</h2></div></div>
 <p class="award">SSAFY 공통 프로젝트 우수팀</p>
 <h3>AIVO · AI 면접 코칭</h3>
 <p class="meta">2026.07.06–08.10 · 6인 팀 · 인프라·백엔드 로깅, 평가 프롬프트 수정</p>
-<p class="lead">VQA에서 모델에 어떤 단서를 주느냐에 따라 답이 달라지는 걸 봤습니다. 후속 프로젝트 AIVO에서는 같은 질문을 면접 영상에 대입했습니다. 지원자가 한 말을 글로만 읽으면 무엇을 놓칠까 궁금했습니다.</p>
+<p class="lead">AIVO는 모의 면접 영상을 분석해 답변 내용과 말하는 습관을 짚어 주는 서비스입니다. 저는 면접관의 피드백을 바탕으로 평가 프롬프트를 수정하고, 리포트 한 건이 만들어지기까지의 서버 로그를 모았습니다.</p>
 <div class="spread"><div class="copy"><h4>전사문에서 사라지는 추임새</h4>
 <p>답변 글은 매끄러운데 영상을 들어 보면 한 단어 앞에서 여러 번 머뭇거렸습니다. 팀은 로컬에서 음성을 짧게 나눠 다시 전사했습니다. 저는 인사담당자의 의견을 듣고 답변 내용과 목소리, 몸짓을 함께 참고하도록 평가 프롬프트를 고쳤습니다.</p>
-<h4>같은 요청을 두고 이야기하기</h4>
+<h4>면접 리포트 한 건의 로그 추적</h4>
 <p>서버 로그를 Loki에 모으고 Grafana에서 조회하도록 구성했습니다. 면접 리포트가 예상과 다를 때 팀원이 같은 요청의 기록을 보고 원인을 좁힐 수 있었습니다.</p></div>
 <figure class="screen"><a href="./interview.webp" class="mat" aria-label="AIVO가 한 번의 면접 연습 후 제공한 리포트 크게 보기"><img src="./interview.webp" alt="AIVO가 한 번의 면접 연습 후 제공한 리포트" loading="lazy"></a><figcaption>AIVO 면접 리포트. 사용자 의견 17건에는 고칠 장면의 위치를 알고 싶다는 요청도 있었습니다.</figcaption></figure></div>
 <details class="tech" open><summary>기술별 구현</summary><dl>
@@ -132,24 +95,26 @@
 <div class="links"><a href="https://github.com/scnelMG/aivo-portfolio#readme">팀 역할과 구현</a> <a href="https://github.com/scnelMG/aivo-portfolio/blob/main/docs/user-testing.md">사용자 의견 17건</a></div>
 </article>
 <article class="sheet project" id="sequence">
-<div class="chapter-head" id="finance"><span>03</span><h2>금융 도메인 학습</h2></div>
-
-<h3>시퀀스 · 대화로 만드는 주식 백테스트</h3>
-<p class="meta">SSAFY 15기 자율 프로젝트 · B101 · 주식 전략 백테스팅</p>
-<p class="lead">자본시장론과 금융기관경영론을 들으며 매매 규칙을 과거 시세에 적용해 보고 싶었습니다. 시퀀스에서는 투자 조건을 말로 정하면 QuantConnect의 LEAN 엔진으로 그 전략을 실행할 수 있게 했습니다.</p>
-<div class="spread"><div class="copy"><h4>말로 정한 조건을 전략으로 옮기기</h4>
-<p>같은 “많이 떨어지면 매수”라도 기준 가격과 기간에 따라 거래가 달라집니다. 종목과 매매 조건을 실행 계획으로 먼저 보여 주고, 사용자가 확인한 계획을 Python 전략으로 바꿔 LEAN에 넘깁니다.</p>
-<h4>결제 뒤 실행이 실패하면 · 설계안</h4>
-<p>백테스트 한 번을 결제했는데 실행 도중 서버가 멈춘 상황을 가정했습니다. 결제 승인 건에 실행권 하나를 연결하고, 실패한 실행은 같은 권리로 다시 시도할 수 있게 설계했습니다. 승인 알림이 두 번 와도 실행권은 하나입니다.</p></div>
-<figure class="screen"><a href="./sequence.png" aria-label="시퀀스 백테스트 결과와 삼성전자 일봉 차트 크게 보기"><img src="./sequence.png" alt="시퀀스 백테스트 결과와 삼성전자 일봉 차트" loading="lazy"></a><figcaption>실제 실행 화면. 상단은 전략 전체의 성과, 하단은 선택한 종목의 가격과 거래 시점입니다. 누르면 확대됩니다.</figcaption></figure></div>
-<details class="tech" open><summary>기술별 구현</summary><dl>
-<div><dt>Python</dt><dd>사용자가 확인한 종목과 매매 규칙을 LEAN이 실행하는 전략 코드로 바꿉니다.</dd></div>
-<div><dt>QuantConnect LEAN</dt><dd>과거 시세로 전략을 실행하고 체결 내역과 성과를 읽습니다. 결과 화면에서 기간 수익률과 최대 낙폭을 함께 볼 수 있습니다.</dd></div>
-<div><dt>Java · Spring Boot</dt><dd>공개한 LEAN 연동 예제에서는 ProcessBuilder로 백테스트를 실행하고 종료 코드를 확인합니다. 10분 안에 끝나지 않은 실행은 중단해 실패로 처리합니다.</dd></div>
-<div><dt>Jackson</dt><dd>실행 전에 백테스트 기간과 이동평균 설정을 JSON에 씁니다. 실행이 끝나면 엔진이 남긴 결과 파일에서 수익률을 읽습니다.</dd></div>
-<div><dt>결제·실행권 설계</dt><dd>결제 승인과 전략 실행의 상태를 따로 둡니다. 승인 건을 기준으로 실행권 중복 발급을 막고, 사용자가 입력을 바꿔 새 실행을 요청하는 경우와 같은 실행의 재시도를 구분합니다.</dd></div>
-</dl></details>
-<div class="links"><a href="https://github.com/yooonwodyd/LEAN-Backtest/blob/main/quant-platform/quant-lean-executor/src/main/java/com/quant/nocode/executor/ProcessService.java">백테스트 실행 코드</a> <a href="./sequence.png">실행 화면 확대</a></div>
+  <div class="chapter-head" id="finance"><span>03</span><h2>금융 도메인 학습</h2></div>
+  <h3>시퀀스 · 대화로 만드는 주식 백테스트</h3>
+  <p class="meta">SSAFY 15기 자율 프로젝트 · B101</p>
+  <p class="lead">자본시장론을 들으면서 직접 정한 매매 규칙이 과거 시장에서 어떻게 작동했을지 궁금했습니다. 시퀀스에서는 그 규칙을 말로 입력하면 LEAN으로 백테스트를 돌리고, 차트에서 거래 시점을 확인할 수 있습니다.</p>
+  <div class="spread">
+    <div class="copy">
+      <h4>자연어 → YAML → Python</h4>
+      <p>예를 들어 “삼성전자 5일 이동평균선이 20일선을 위로 돌파하면 매수”라고 입력합니다. 먼저 종목, 두 이동평균의 기간, 매수 조건을 YAML에 나눠 담습니다. 사용자가 조건을 확인하면 이 값을 읽어 두 선이 교차하는 날을 찾는 Python 전략을 만들고 LEAN에서 실행합니다.</p>
+      <h4>장 마감 데이터와 실행 로그</h4>
+      <p>장 마감 직전에 받은 일봉은 종가가 아직 바뀔 수 있습니다. 실행 시각만 기록하면 어떤 가격으로 매수 조건을 판단했는지 나중에 알기 어렵습니다.</p>
+      <p>LEAN 연동 코드에는 실행 시작과 종료, 결과 파일 경로를 기록했습니다. 일봉 검증에는 실행 ID별로 종목, 시세를 받은 시각, 마지막 일봉의 거래일을 남기기로 했습니다. 이 기록이 있으면 마감 전에 받은 당일 봉을 걸러내고, 마감 뒤에도 전날 데이터만 남아 있는 종목을 찾아볼 수 있습니다.</p>
+    </div>
+    <figure class="screen"><a href="./sequence.png" aria-label="시퀀스 백테스트 실행 화면 크게 보기"><img src="./sequence.png" alt="시퀀스에서 삼성전자 일봉과 전략의 거래 시점을 표시한 화면" loading="lazy"></a><figcaption>백테스트 결과에서 삼성전자 일봉을 선택한 화면</figcaption></figure>
+  </div>
+  <details class="tech"><summary>사용 기술과 구현</summary><dl>
+    <div><dt>YAML · Python</dt><dd>YAML에는 종목과 매매 조건을 저장합니다. Python 전략은 과거 일봉을 날짜순으로 읽으면서 그 조건이 맞는지 판단합니다.</dd></div>
+    <div><dt>QuantConnect LEAN</dt><dd>과거 시세로 주문과 체결을 모의 실행합니다. 차트에서 개별 거래를 확인하고 전략 전체의 수익률과 최대 낙폭을 볼 수 있습니다.</dd></div>
+    <div><dt>Spring Boot · Jackson</dt><dd>공개한 연동 예제에서는 Java가 LEAN 프로세스를 실행하고 종료 코드를 확인합니다. 실행이 끝나면 Jackson으로 결과 JSON에서 수익률을 읽습니다.</dd></div>
+  </dl></details>
+  <div class="links"><a href="https://github.com/yooonwodyd/LEAN-Backtest/blob/main/quant-platform/quant-lean-executor/src/main/java/com/quant/nocode/executor/ProcessService.java">LEAN 실행 코드</a><a href="https://github.com/yooonwodyd/LEAN-Backtest/blob/main/quant-platform/quant-lean-executor/src/main/java/com/quant/nocode/executor/ResultParserService.java">결과 파일 처리 코드</a></div>
 </article>
 <article class="sheet project" id="kis">
 <p class="kicker">03 &nbsp; 금융 도메인 학습</p>
